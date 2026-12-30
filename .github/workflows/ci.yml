@@ -1,0 +1,16 @@
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  common:
+    # actionlint가 아직 `$/` 문법을 지원하지 않아서 `./` 참조를 쓴다.
+    uses: ./.github/workflows/common.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: read
