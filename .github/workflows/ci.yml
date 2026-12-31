@@ -1,5 +1,10 @@
 on:
   pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
     branches:
       - main
   push:
@@ -14,3 +19,4 @@ jobs:
     uses: ./.github/workflows/common.yml # zizmor: ignore[self-repository]
     permissions:
       contents: read
+      pull-requests: read
